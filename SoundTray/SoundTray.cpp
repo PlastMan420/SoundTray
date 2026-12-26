@@ -321,8 +321,6 @@ HWND CreatehTrayPopup(HINSTANCE hInstance, HWND owner)
     return popup;
 }
 
-
-
 /// <summary>
 /// Main window WndProc. main window is always hidden.
 /// </summary>
@@ -422,7 +420,7 @@ LRESULT CALLBACK PopupWndProc(
             EndPaint(hWnd, &ps);
             break;
         }
-        case WM_VSCROLL:
+        case WM_VSCROLL: // audio slider event
         {
             HWND slider = reinterpret_cast<HWND>(lParam);
 
@@ -494,4 +492,3 @@ INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
     }
     return (INT_PTR)FALSE;
 }
-

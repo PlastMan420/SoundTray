@@ -90,5 +90,11 @@
     <Image Include="tray.ico">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="Mute volume.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Volume.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

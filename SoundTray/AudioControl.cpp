@@ -47,84 +47,109 @@ void AudioControl::Draw()
     GetClientRect(hAudioControlHWnd, &rc);
 
     // Create a vertical trackbar. Initial size is small; SetPosition will reposition it.
-    hAudioLevelSlider = CreateWindowExW(
-        0,
-        TRACKBAR_CLASSW,
-        nullptr,
-        WS_CHILD | WS_VISIBLE | TBS_VERT | TBS_AUTOTICKS | TBS_NOTICKS,
-        0,
-        0,
-        30,
-        150,
-        hAudioControlHWnd,
-        reinterpret_cast<HMENU>(IDC_AUDIO_SLIDER),
-        GetModuleHandleW(nullptr),
-        nullptr
-    );
+    if (!hAudioLevelSlider)
+    {
+        hAudioLevelSlider = CreateWindowExW(
+            0,
+            TRACKBAR_CLASSW,
+            nullptr,
+            WS_CHILD | WS_VISIBLE | TBS_VERT | TBS_AUTOTICKS | TBS_NOTICKS,
+            0,
+            0,
+            30,
+            150,
+            hAudioControlHWnd,
+            reinterpret_cast<HMENU>(IDC_AUDIO_SLIDER),
+            GetModuleHandleW(nullptr),
+            nullptr
+        );
 
-    SendMessageW(hAudioLevelSlider, TBM_SETRANGE, TRUE, MAKELONG(0, 100));
-    SendMessageW(hAudioLevelSlider, TBM_SETPOS, TRUE, 0);
+        if (hAudioLevelSlider)
+        {
+            SendMessageW(hAudioLevelSlider, TBM_SETRANGE, TRUE, MAKELONG(0, 100));
+            SendMessageW(hAudioLevelSlider, TBM_SETPOS, TRUE, 0);
 
-    SetWindowLongPtrW(
-        hAudioLevelSlider,
-        GWLP_USERDATA,
-        reinterpret_cast<LONG_PTR>(this)
-    );
+            SendMessageW(hAudioLevelSlider, TBM_SETTIC, 0, (LPARAM)0);
+            SendMessageW(hAudioLevelSlider, TBM_SETTIC, 0, (LPARAM)50);
+            SendMessageW(hAudioLevelSlider, TBM_SETTIC, 0, (LPARAM)100);
 
-    hAudioMuteToggle = CreateWindowExW(
-        0,
-        L"BUTTON",
-        L"Mute",
-        WS_CHILD | WS_VISIBLE | BS_ICON,
-        0, 155,
-        90, 90,
-        hAudioControlHWnd,
-        reinterpret_cast<HMENU>(IDC_AUDIO_MUTE),
-        GetModuleHandleW(nullptr),
-        nullptr
-    );
+            SetWindowLongPtrW(
+                hAudioLevelSlider,
+                GWLP_USERDATA,
+                reinterpret_cast<LONG_PTR>(this)
+            );
+        }
+    }
 
-    SetWindowLongPtrW(
-        hAudioMuteToggle,
-        GWLP_USERDATA,
-        reinterpret_cast<LONG_PTR>(this)
-    );
+    if (!hAudioMuteToggle)
+    {
+        hAudioMuteToggle = CreateWindowExW(
+            0,
+            L"BUTTON",
+            L"Mute",
+            WS_CHILD | WS_VISIBLE | BS_ICON,
+            0, 155,
+            90, 90,
+            hAudioControlHWnd,
+            reinterpret_cast<HMENU>(IDC_AUDIO_MUTE),
+            GetModuleHandleW(nullptr),
+            nullptr
+        );
 
-    hProcessIcon = CreateWindowExW(
-        0,
-        L"STATIC",
-        nullptr,
-        WS_CHILD | WS_VISIBLE | SS_ICON,
-        0,
-        190,
-        20,
-        20,
-        hAudioControlHWnd,
-        nullptr,
-        GetModuleHandleW(nullptr),
-        nullptr
-    );
+        if (hAudioMuteToggle)
+        {
+            SetWindowLongPtrW(
+                hAudioMuteToggle,
+                GWLP_USERDATA,
+                reinterpret_cast<LONG_PTR>(this)
+            );
+        }
+    }
 
-    SendMessageW(
-        hProcessIcon,
-        STM_SETICON,
-        reinterpret_cast<WPARAM>(pWASAPIProcess->sProcessInfo.hProcessIcon),
-        0);
+    if (!hProcessIcon)
+    {
+        hProcessIcon = CreateWindowExW(
+            0,
+            L"STATIC",
+            nullptr,
+            WS_CHILD | WS_VISIBLE | SS_ICON,
+            0,
+            190,
+            20,
+            20,
+            hAudioControlHWnd,
+            nullptr,
+            GetModuleHandleW(nullptr),
+            nullptr
+        );
 
-    hProcessName = CreateWindowExW(
-        0,
-        L"STATIC",
-        pWASAPIProcess->sProcessInfo.hProcessName.data(),
-        WS_CHILD | WS_VISIBLE | SS_LEFT | SS_ENDELLIPSIS,
-        25,
-        190,
-        100,
-        20,
-        hAudioControlHWnd,
-        nullptr,
-        GetModuleHandleW(nullptr),
-        nullptr
-    );
+        if (hProcessIcon)
+        {
+            SendMessageW(
+                hProcessIcon,
+                STM_SETICON,
+                reinterpret_cast<WPARAM>(pWASAPIProcess->sProcessInfo.hProcessIcon),
+                0);
+        }
+    }
+
+    if (!hProcessName)
+    {
+        hProcessName = CreateWindowExW(
+            0,
+            L"STATIC",
+            pWASAPIProcess->sProcessInfo.hProcessName.data(),
+            WS_CHILD | WS_VISIBLE | SS_LEFT | SS_ENDELLIPSIS,
+            25,
+            190,
+            100,
+            20,
+            hAudioControlHWnd,
+            nullptr,
+            GetModuleHandleW(nullptr),
+            nullptr
+        );
+    }
 }
 
 void AudioControl::UpdateUI()
